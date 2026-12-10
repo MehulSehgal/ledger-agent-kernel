@@ -23,7 +23,16 @@ def _mask(text):
 
 def _safe_json(value, parent_key=""):
     key = parent_key.lower()
-    if "api_key" in key or "authorization" in key or "virtual_key" in key:
+    sensitive_names = (
+        "api_key",
+        "authorization",
+        "credential",
+        "password",
+        "secret",
+        "token",
+        "virtual_key",
+    )
+    if any(name in key for name in sensitive_names):
         return "[REDACTED]"
     if isinstance(value, dict):
         return {k: _safe_json(v, k) for k, v in value.items()}
