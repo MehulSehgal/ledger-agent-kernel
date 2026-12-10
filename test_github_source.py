@@ -90,7 +90,7 @@ def test_disabled_until_owners_are_configured(monkeypatch):
 
 def test_owner_must_be_listed_case_insensitively(monkeypatch):
     calls = fake_git(monkeypatch)
-    with pytest.raises(ValueError, match="not listed"):
+    with pytest.raises(ValueError, match="allow-list"):
         with github_source.cloned_repo("https://github.com/Stranger/repo"):
             pass
     assert calls == []

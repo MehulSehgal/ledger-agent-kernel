@@ -62,11 +62,14 @@ def _check_owner(owner):
     owners = allowed_owners()
     if not owners:
         raise ValueError(
-            "GitHub links are disabled on this server: set LEDGER_GITHUB_OWNERS "
-            "to the GitHub users or organisations that may be cloned"
+            "GitHub repository cloning is disabled on this server. "
+            "Set LEDGER_GITHUB_OWNERS to the GitHub users or organizations "
+            "whose public repositories may be cloned."
         )
     if "*" not in owners and owner.casefold() not in owners:
-        raise ValueError(f"GitHub owner '{owner}' is not listed in LEDGER_GITHUB_OWNERS")
+        raise ValueError(
+            f"GitHub owner '{owner}' is not in the LEDGER_GITHUB_OWNERS allow-list"
+        )
 
 
 def clone_root():
