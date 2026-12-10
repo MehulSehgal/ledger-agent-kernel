@@ -1,5 +1,11 @@
 """Ledger kernel: token meter + budget degrade, verification gate, Bifrost/Tavily clients."""
-import json, os, re, httpx, tempfile, threading
+import json
+import os
+import re
+import tempfile
+import threading
+
+import httpx
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
@@ -9,11 +15,26 @@ from pathlib import Path
 from policy import classify_confidential
 from runs import NullRun
 
-tok = lambda s: max(1, len(s) // 4)
+def estimate_tokens(text):
+    """Estimate one token per four characters, with a minimum of one token."""
+    return max(1, len(text) // 4)
 
-class BudgetExhausted(Exception): pass
-class GatewayError(RuntimeError): pass
-class WebSearchError(RuntimeError): pass
+
+def tok(text):
+    """Backward-compatible token estimate used by the runtime modules."""
+    return estimate_tokens(text)
+
+
+class BudgetExhausted(Exception):
+    pass
+
+
+class GatewayError(RuntimeError):
+    pass
+
+
+class WebSearchError(RuntimeError):
+    pass
 
 PRICE_PATH = Path(__file__).with_name("prices.json")
 _price_data = json.loads(PRICE_PATH.read_text(encoding="utf-8"))
