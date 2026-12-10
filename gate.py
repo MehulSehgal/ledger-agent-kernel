@@ -39,9 +39,15 @@ def numbers_in(text):
     return values
 
 
+def _normalize_text(text):
+    """Collapse whitespace and punctuation formatting before quote comparison."""
+    without_commas = text.lower().replace(",", "")
+    return re.sub(r"\s+", " ", without_commas).strip()
+
+
 def quote_found(quote, source_text):
-    normalized_quote = re.sub(r"\s+", " ", quote.lower().replace(",", "")).strip()
-    normalized_source = re.sub(r"\s+", " ", source_text.lower().replace(",", "")).strip()
+    normalized_quote = _normalize_text(quote)
+    normalized_source = _normalize_text(source_text)
     return fuzz.partial_ratio(normalized_quote, normalized_source) >= 92
 
 

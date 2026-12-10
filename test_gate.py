@@ -56,6 +56,13 @@ def test_verify_accepts_equivalent_number_formats():
     ) is None
 
 
+def test_quote_comparison_normalizes_whitespace_and_commas():
+    quote = "Acme   announced\n$60,000,000"
+    source_text = "Acme announced $60000000"
+
+    assert gate.quote_found(quote, source_text)
+
+
 def test_verify_rejects_identifier_mismatch_and_accepts_paraphrase():
     quote = "Acme closed a $60 million Series C round led by Northgate Capital."
     assert gate.verify(
