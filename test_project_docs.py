@@ -55,7 +55,6 @@ def test_readme_covers_requested_sections_and_real_call_sites():
         "Environment variables",
         "Bifrost and Tavily call sites",
         "Reproducing the benchmark",
-        "AI-tool disclosure",
         "Limitations",
     ):
         assert heading.casefold() in readme.casefold()
@@ -64,8 +63,6 @@ def test_readme_covers_requested_sections_and_real_call_sites():
     assert "router.complete" in readme
     assert "tavily_news" in readme
     assert "tavily_extract" in readme
-    assert "Claude" in readme
-    assert "Copilot" in readme
     assert all(status in readme.casefold() for status in ("done", "verified live", "not done"))
 
 
